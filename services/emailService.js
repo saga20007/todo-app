@@ -14,7 +14,9 @@ async function sendEmail({ to, subject, html }) {
   if (!apiKey || !senderEmail) {
     throw new Error("BREVO_API_KEY ou BREVO_SENDER_EMAIL manquant");
   }
-
+  console.log("Brevo API key présente :", !!apiKey);
+console.log("Sender email présent :", !!senderEmail);
+console.log("Sender email :", senderEmail);
   const res = await fetch(BREVO_URL, {
     method: "POST",
     headers: {
